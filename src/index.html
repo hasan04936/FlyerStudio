@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow Green | Flyer Studio Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Poppins:wght@300;400;600;800;900&family=Montserrat:wght@400;700;900&family=Roboto:wght@400;700;900&family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Tajawal:wght@500;700;800;900&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<script id="products-data" type="application/json">[]</script>
+
+<div id="titlebar">
+  <div class="titlebar-logo">
+    <div class="titlebar-logo-icon">GG</div>
+    <span class="titlebar-name">Flyer Studio <span>Pro</span></span>
+  </div>
+  <div class="titlebar-sep"></div>
+  <div class="titlebar-pills">
+    <span class="stat-chip gold" id="totalItemsStat">0 Items</span>
+    <span class="stat-chip" id="pageCountStat">0 Pages</span>
+    <span class="stat-chip" id="storageStat">Autosave On</span>
+  </div>
+  <div class="titlebar-actions">
+    <button class="btn btn-sm" onclick="exportStudioJSON()" title="Export JSON">↑ Export</button>
+    <label class="btn btn-sm" style="cursor:pointer;" title="Import JSON">
+      ↓ Import
+      <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importStudioJSON(event)" style="display:none;">
+    </label>
+    <button class="btn btn-sm btn-danger" onclick="resetStudio()">Reset</button>
+    <div style="width:1px;height:20px;background:var(--border-subtle);margin:0 2px;"></div>
+    <button class="btn-export-png" onclick="downloadPNG()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      PNG
+    </button>
+    <button class="btn-export-pdf" onclick="generatePDF()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Export PDF
+    </button>
+  </div>
+</div>
+
+<div id="app-body">
+
+  <nav id="icon-rail">
+    <button class="rail-btn active" data-tip="Theme & Colors" onclick="switchPanel('theme')" id="rail-theme">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/><circle cx="6.5" cy="11.5" r="1.5"/><circle cx="9.5" cy="7.5" r="1.5"/><circle cx="14.5" cy="7.5" r="1.5"/><circle cx="17.5" cy="11.5" r="1.5"/></svg>
+    </button>
+    <button class="rail-btn" data-tip="Typography" onclick="switchPanel('typo')" id="rail-typo">
+      <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+    </button>
+    <button class="rail-btn" data-tip="Layout & Grid" onclick="switchPanel('layout')" id="rail-layout">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </button>
+    <button class="rail-btn" data-tip="Banner & Header" onclick="switchPanel('banner')" id="rail-banner">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    </button>
+    <button class="rail-btn" data-tip="Single Flyer" onclick="switchPanel('single')" id="rail-single">
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 18c.9-2 2.2-3 4-3s3.1 1 4 3"/></svg>
+    </button>
+    <div class="rail-sep"></div>
+    <button class="rail-btn" data-tip="Sessions" onclick="switchPanel('sessions')" id="rail-sessions">
+      <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+    </button>
+    <button class="rail-btn" data-tip="Excel Import" onclick="switchPanel('excel')" id="rail-excel">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" data-tip="Toggle Autosave" id="autosaveRailBtn" onclick="toggleAutosave()" style="color:var(--gold);">
+      <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    </button>
+  </nav>
+
+  <div id="settings-panel">
+
+    <div class="panel-section active" id="section-theme">
+      <div class="panel-header">
+        <h2>Theme & Colors</h2>
+        <p>Brand colors and typography</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Brand Colors</div>
+        <div class="ctrl-grid-3">
+          <div class="ctrl-group">
+            <div class="ctrl-label">Theme</div>
+            <input type="color" id="themeColor" value="#1e8f62" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Dark</div>
+            <input type="color" id="themeDarkColor" value="#0d2d59" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Price</div>
+            <input type="color" id="priceColor" value="#d90511" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Card Text</div>
+            <input type="color" id="cardTextColor" value="#132f69" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Gold Lt</div>
+            <input type="color" id="goldStartColor" value="#f3d07a" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Gold Dk</div>
+            <input type="color" id="goldEndColor" value="#b47a12" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Banner Txt</div>
+            <input type="color" id="bannerTextColor" value="#ffffff" onchange="updateDesign()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">HF Text</div>
+            <input type="color" id="hfTextColor" value="#ffffff" onchange="updateDesign()">
+          </div>
+        </div>
+
+        <div class="ctrl-section-title">Font</div>
+        <div class="ctrl-group">
+          <select id="fontFamily" onchange="updateDesign()">
+            <option value="'Poppins'">Poppins</option>
+            <option value="'Montserrat'">Montserrat</option>
+            <option value="'Roboto'">Roboto</option>
+            <option value="'Cairo'">Cairo</option>
+            <option value="'Oswald'">Oswald</option>
+            <option value="'Bebas Neue'">Bebas Neue</option>
+            <option value="'Anton'">Anton</option>
+            <option value="'Barlow Condensed'">Barlow Condensed</option>
+            <option value="'Tajawal'">Tajawal</option>
+            <option value="'Noto Kufi Arabic'">Noto Kufi Arabic</option>
+          </select>
+        </div>
+
+        <div class="ctrl-section-title">Preview</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Zoom <span id="valPreviewZoom">78%</span></div>
+          <input type="range" id="previewZoom" min="45" max="100" value="78" oninput="updateTypography()">
+        </div>
+
+        <div class="ctrl-section-title">Presets</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="btn btn-gold btn-full" onclick="applyPreset('classic')">Classic Reset</button>
+          <button class="btn btn-full" onclick="applyPreset('reference')">Reference Preset</button>
+          <button class="btn btn-full" onclick="loadReferencePreset()">Match Reference Card</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-typo">
+      <div class="panel-header">
+        <h2>Typography Studio</h2>
+        <p>Font sizes for flyer elements</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Flyer Text Sizes</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Banner Title <span id="valBanner">36px</span></div>
+          <input type="range" id="sizeBanner" min="16" max="84" value="36" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Header / Footer <span id="valHF">18px</span></div>
+          <input type="range" id="sizeHF" min="8" max="28" value="18" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label" style="color:var(--accent-red)">Main Price <span id="valPrice" style="color:var(--text-secondary)">60px</span></div>
+          <input type="range" id="sizePrice" min="28" max="90" value="60" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Old Price <span id="valOldPrice">18px</span></div>
+          <input type="range" id="sizeOldPrice" min="8" max="30" value="18" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">English Name <span id="valEn">14px</span></div>
+          <input type="range" id="sizeEn" min="9" max="24" value="14" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Arabic Name <span id="valAr">18px</span></div>
+          <input type="range" id="sizeAr" min="10" max="30" value="18" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Weight Tag <span id="valWeight">20px</span></div>
+          <input type="range" id="sizeWeight" min="10" max="34" value="20" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Bottom Badge <span id="valBadge">16px</span></div>
+          <input type="range" id="sizeBadge" min="10" max="28" value="16" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-section-title">Bottom Badge Box</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Width <span id="valBadgeWidth">116px</span></div>
+          <input type="range" id="badgeWidth" min="70" max="190" value="116" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Height <span id="valBadgeHeight">56px</span></div>
+          <input type="range" id="badgeHeight" min="30" max="90" value="56" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Radius <span id="valBadgeRadius">20px</span></div>
+          <input type="range" id="badgeRadius" min="0" max="36" value="20" oninput="updateTypography()">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-layout">
+      <div class="panel-header">
+        <h2>Layout & Card Geometry</h2>
+        <p>Grid, spacing, card shape</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Grid</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Columns / Page <span id="valGridCols">3</span></div>
+          <input type="range" id="gridCols" min="3" max="3" value="3" oninput="updateTypography()" disabled style="opacity:0.4;">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Gap X <span id="valGapX">18px</span></div>
+          <input type="range" id="gapX" min="8" max="34" value="18" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Gap Y <span id="valGapY">18px</span></div>
+          <input type="range" id="gapY" min="8" max="34" value="18" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Page Side Padding <span id="valPagePad">20px</span></div>
+          <input type="range" id="pagePadding" min="8" max="34" value="20" oninput="updateTypography()">
+        </div>
+
+        <div class="ctrl-section-title">Card Shape</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Card Height <span id="valCardHeight">320px</span></div>
+          <input type="range" id="cardHeight" min="220" max="420" value="320" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Card Radius <span id="valCardRadius">28px</span></div>
+          <input type="range" id="cardRadius" min="10" max="42" value="28" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Wave Height <span id="valWaveHeight">66px</span></div>
+          <input type="range" id="waveHeight" min="30" max="100" value="66" oninput="updateTypography()">
+        </div>
+
+        <div class="ctrl-section-title">Weight Badge</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Shape</div>
+          <select id="weightShape" onchange="updateTypography()">
+            <option value="ribbon">Ribbon</option>
+            <option value="pill">Pill</option>
+            <option value="ticket">Ticket</option>
+            <option value="circle">Circle</option>
+            <option value="corner">Corner Cap</option>
+            <option value="fold">Folded Corner</option>
+            <option value="slant">Slant</option>
+            <option value="none">Text Only</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Width <span id="valWeightWidth">118px</span></div>
+          <input type="range" id="weightWidth" min="80" max="170" value="118" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Height <span id="valWeightHeight">72px</span></div>
+          <input type="range" id="weightHeight" min="48" max="120" value="72" oninput="updateTypography()">
+        </div>
+
+        <div class="ctrl-section-title">Price Panel</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Shape</div>
+          <select id="priceShape" onchange="updateTypography()">
+            <option value="rounded">Rounded Panel</option>
+            <option value="tag">Angled Tag</option>
+            <option value="pill">Pill</option>
+            <option value="block">Block</option>
+            <option value="circle">Circle</option>
+            <option value="hex">Hex</option>
+            <option value="cut">Cut Corner</option>
+            <option value="none">Text Only</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Width <span id="valPricePanelWidth">48%</span></div>
+          <input type="range" id="pricePanelWidth" min="28" max="60" value="48" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Height <span id="valPricePanelHeight">112px</span></div>
+          <input type="range" id="pricePanelHeight" min="70" max="160" value="112" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Top <span id="valPriceTop">82px</span></div>
+          <input type="range" id="pricePanelTop" min="30" max="150" value="82" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Old Price Top <span id="valOldPriceTop">112px</span></div>
+          <input type="range" id="oldPriceTop" min="70" max="190" value="112" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Title Bottom <span id="valTitleBottom">70px</span></div>
+          <input type="range" id="titleBottom" min="35" max="130" value="70" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Title Shape</div>
+          <select id="titleShape" onchange="updateTypography()">
+            <option value="wave">Wave</option>
+            <option value="curve">Soft Curve</option>
+            <option value="solid">Solid Band</option>
+            <option value="swoosh">Swoosh</option>
+            <option value="diagonal">Diagonal</option>
+            <option value="double">Double Wave</option>
+            <option value="none">No Shape</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-banner">
+      <div class="panel-header">
+        <h2>Banner, Header & Footer</h2>
+        <p>Page header and branding</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Banner Image (Page 1)</div>
+        <div class="ctrl-group">
+          <input type="file" id="bannerInput" accept="image/*" onchange="loadBanner(event)">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Banner Text</div>
+          <input type="text" id="bannerText" value="RAMADAN KAREEM" onkeyup="updateDesign()" placeholder="Leave blank to hide">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Banner Subtitle</div>
+          <input type="text" id="bannerSubText" value="Premium savings on household products" onkeyup="updateDesign()">
+        </div>
+
+        <div class="ctrl-section-title">Validity</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label" style="color:var(--gold)">Valid Until (Shows Countdown)</div>
+          <input type="date" id="validUntil" onchange="updateDesign()" onclick="this.showPicker()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Date Prefix</div>
+          <input type="text" id="validUntilLabel" value="VALID UNTIL" onkeyup="updateDesign()">
+        </div>
+
+        <div class="ctrl-section-title">Header & Footer Text</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Header Left</div>
+          <input type="text" id="headerText" value="GROW GREEN OFFERS" onkeyup="updateDesign()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Header Right</div>
+          <input type="text" id="headerRightText" value="BIG SALE" onkeyup="updateDesign()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Footer Text</div>
+          <input type="text" id="footerText" value="GROW GREEN TRADING CO. | شركة تنمو خضراء التجارية" onkeyup="updateDesign()">
+        </div>
+
+        <div class="ctrl-section-title">Dimensions</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Banner Height <span id="valBannerHeight">40%</span></div>
+          <input type="range" id="bannerHeight" min="22" max="52" value="40" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Header Height <span id="valHeaderHeight">64px</span></div>
+          <input type="range" id="headerHeight" min="40" max="90" value="64" oninput="updateTypography()">
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Footer Height <span id="valFooterHeight">48px</span></div>
+          <input type="range" id="footerHeight" min="36" max="72" value="48" oninput="updateTypography()">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-single">
+      <div class="panel-header">
+        <h2>Single Flyer</h2>
+        <p>One-product social/status design</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Template</div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Style</div>
+          <select id="singleTemplate" onchange="renderPages(); saveStudioState();">
+            <option value="emerald">Emerald Luxury</option>
+            <option value="gold">Gold Launch</option>
+            <option value="midnight">Midnight Premium</option>
+            <option value="minimal">Clean Retail</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-label">Output Size</div>
+          <select id="singleSize" onchange="renderPages(); saveStudioState();">
+            <option value="status">Status 1080x1920</option>
+            <option value="square">Square 1080x1080</option>
+            <option value="a4">A4 Portrait</option>
+          </select>
+        </div>
+        <button class="btn btn-full" onclick="useFirstFlyerItemForSingle()">Use First Catalog Product</button>
+
+        <div class="ctrl-section-title">Business</div>
+        <div class="ctrl-group"><div class="ctrl-label">Company</div><input type="text" id="singleCompany" value="GROW GREEN TRADING CO." onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Contact Number</div><input type="text" id="singleContact" value="+966 000 000 000" onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Email</div><input type="text" id="singleEmail" value="sales@example.com" onkeyup="renderPages(); saveStudioState();"></div>
+
+        <div class="ctrl-section-title">Product</div>
+        <div class="ctrl-group"><div class="ctrl-label">Heading</div><input type="text" id="singleHeading" value="AVAILABLE NOW" onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Product Name</div><input type="text" id="singleProductName" value="PREMIUM PRODUCT" onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Subtitle</div><input type="text" id="singleProductSub" value="New arrival" onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-grid">
+          <div class="ctrl-group"><div class="ctrl-label">Old Price</div><input type="number" step="0.01" id="singleOldPrice" value="48" onkeyup="renderPages(); saveStudioState();"></div>
+          <div class="ctrl-group"><div class="ctrl-label">New Price</div><input type="number" step="0.01" id="singlePrice" value="45" onkeyup="renderPages(); saveStudioState();"></div>
+        </div>
+        <div class="ctrl-group"><div class="ctrl-label">Badge</div><input type="text" id="singleBadge" value="NEW" onkeyup="renderPages(); saveStudioState();"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Product Image</div><input type="file" accept="image/*" onchange="loadSingleFlyerImage(event)"></div>
+        <div class="ctrl-group"><div class="ctrl-label">Custom Background</div><input type="file" accept="image/*" onchange="loadSingleFlyerBg(event)"></div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-sessions">
+      <div class="panel-header">
+        <h2>Saved Sessions</h2>
+        <p>Named project saves</p>
+      </div>
+      <div class="panel-body" style="padding:10px;">
+        <div class="ctrl-group">
+          <div class="ctrl-label">Session Name</div>
+          <input type="text" id="newSessionName" placeholder="e.g. Ramadan 2025" style="margin-bottom:6px;">
+          <button class="btn btn-gold btn-full" onclick="saveNewSession()">Save Current State</button>
+        </div>
+        <div style="height:1px;background:var(--border-subtle);margin:8px 0;"></div>
+        <div id="sessions-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+
+    <div class="panel-section" id="section-excel">
+      <div class="panel-header">
+        <h2>Excel Bulk Import</h2>
+        <p>Import products from spreadsheet</p>
+      </div>
+      <div class="panel-body">
+        <div class="ctrl-section-title">Step 1: Get Template</div>
+        <button class="btn btn-full" onclick="pyBackend && pyBackend.download_template()">Download Excel Template</button>
+        <p style="font-size:10px;color:var(--text-muted);line-height:1.5;margin-top:4px;">Columns include Image Path (Local File) and Remove BG (Yes/No). Use absolute image paths, or paths relative to the Excel file folder.</p>
+
+        <div class="ctrl-section-title" style="margin-top:8px;">Step 2: Upload Filled Sheet</div>
+        <button class="btn btn-gold btn-full" onclick="pyBackend && pyBackend.upload_excel()">Upload Excel File</button>
+        <p style="font-size:10px;color:var(--text-muted);line-height:1.5;margin-top:8px;">For background removal, fill the template column <b style="color:var(--text-primary)">Remove BG (Yes/No)</b> with Yes, True, or 1. Large batches may take longer because images are processed one by one.</p>
+
+        <div class="ctrl-section-title" style="margin-top:12px;">Template Columns</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="font-size:10px;color:var(--text-secondary);line-height:1.4;">
+            <div>• <b style="color:var(--text-primary)">Name EN</b> — English product name</div>
+            <div>• <b style="color:var(--text-primary)">Name AR</b> — Arabic product name</div>
+            <div>• <b style="color:var(--text-primary)">Offer Label (Volume)</b> — Weight/size tag</div>
+            <div>• <b style="color:var(--text-primary)">Badge</b> — Bottom badge text</div>
+            <div>• <b style="color:var(--text-primary)">Old Price</b> — Original price</div>
+            <div>• <b style="color:var(--text-primary)">Offer Price</b> — New offer price</div>
+            <div>• <b style="color:var(--text-primary)">Image Path</b> — Local file path</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><main id="workspace">
+    <div id="workspace-toolbar">
+      <span class="ws-label">Canvas</span>
+      <div class="ws-zoom-btns">
+        <button class="ws-icon-btn" onclick="adjustZoom(-5)" title="Zoom Out">−</button>
+        <span class="zoom-display" id="zoomDisplay">78%</span>
+        <button class="ws-icon-btn" onclick="adjustZoom(5)" title="Zoom In">+</button>
+        <button class="ws-icon-btn" onclick="adjustZoom(0,'fit')" title="Fit" style="font-size:10px;width:auto;padding:0 6px;">Fit</button>
+      </div>
+      <div class="ws-sep"></div>
+      <span style="font-size:10px;color:var(--text-muted);">Page 1: 3×3 · Other pages: 3×5 · A4</span>
+    </div>
+    <div id="pdf-capture-area"></div>
+  </main>
+
+  <aside id="tray-panel">
+    <div id="tray-tabs">
+      <button class="tray-tab active" onclick="switchTray('search')" id="tab-search">Search DB</button>
+      <button class="tray-tab" onclick="switchTray('manual')" id="tab-manual">Manual</button>
+      <button class="tray-tab" onclick="switchTray('items')" id="tab-items">Items <span id="tray-item-count" style="font-size:9px;opacity:0.6;">(0)</span></button>
+    </div>
+
+    <div class="tray-content">
+
+      <div class="tray-pane active" id="tray-pane-search">
+        <div id="tray-search-area">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="productSearch" placeholder="Type product name…" onkeyup="searchProducts()">
+          <div id="searchResults"></div>
+        </div>
+        <div style="padding: 10px 10px 0; display:flex; justify-content:flex-end;">
+            <button class="btn btn-sm" onclick="openDbManager()">⚙️ Manage Database</button>
+        </div>
+        <div id="items-scroll" style="padding-top:8px;">
+          <div class="empty-tray" id="empty-search-msg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <h3>Search Products</h3>
+            <p>Type a product name above to find and add items from the database</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tray-pane" id="tray-pane-manual">
+        <div id="manual-pane-body">
+          <div id="editingBanner" style="display:none;background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:var(--radius-sm);padding:6px 10px;font-size:10px;color:var(--gold);margin-bottom:4px;"></div>
+          <div class="ctrl-group">
+            <div class="pane-label">English Name</div>
+            <input type="text" id="manualNameEn" placeholder="EXTRA WHITE" onkeyup="syncManualPreview()">
+          </div>
+          <div class="ctrl-group">
+            <div class="pane-label">Arabic Name</div>
+            <input type="text" id="manualNameAr" placeholder="اكسترا وايت" onkeyup="syncManualPreview()">
+          </div>
+          <input type="hidden" id="selId">
+          <input type="hidden" id="selNameAr">
+          <input type="hidden" id="selImg">
+          <div class="ctrl-grid">
+            <div class="ctrl-group">
+              <div class="pane-label">Weight Tag <span style="color:var(--text-muted)">(optional)</span></div>
+              <input type="text" id="offerLabel" placeholder="Leave blank to hide" onkeyup="syncManualPreview()">
+            </div>
+            <div class="ctrl-group">
+              <div class="pane-label">Badge <span style="color:var(--text-muted)">(optional)</span></div>
+              <input type="text" id="badgeText" placeholder="Leave blank to hide" onkeyup="syncManualPreview()">
+            </div>
+          </div>
+          <div class="ctrl-grid">
+            <div class="ctrl-group">
+              <div class="pane-label">Old Price (SAR)</div>
+              <input type="number" step="0.01" id="oldPrice" placeholder="48.00" onkeyup="syncManualPreview()">
+            </div>
+            <div class="ctrl-group">
+              <div class="pane-label" style="color:var(--gold)">Offer Price ★</div>
+              <input type="number" step="0.01" id="offerPrice" placeholder="45.00" onkeyup="syncManualPreview()">
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="pane-label">Volume / Size</div>
+            <select id="selVolume" onchange="syncManualPreview()">
+              <option value="">-- No Size --</option>
+              <option value="10 KG">10 KG</option>
+              <option value="5 KG">5 KG</option>
+              <option value="3 KG">3 KG</option>
+              <option value="1 PCS">1 PCS</option>
+              <option value="500 ML">500 ML</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <div class="pane-label" style="display:flex; align-items:center; justify-content:space-between;">
+              Product Image
+              <button id="btn-remove-bg" onclick="triggerBgRemoval()" style="background:transparent; border:none; color:var(--gold); font-size:9px; cursor:pointer; font-weight:700;">Remove BG</button>
+            </div>
+            <input type="file" id="itemImageInput" accept="image/*" onchange="loadProductImage(event)">
+          </div>
+          <div class="ctrl-section-title">Image Position</div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Scale <span id="valItemImageScale">100%</span></div>
+            <input type="range" id="itemImageScale" min="60" max="140" value="100" oninput="syncManualPreview()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">X Offset <span id="valItemImageX">0px</span></div>
+            <input type="range" id="itemImageX" min="-50" max="50" value="0" oninput="syncManualPreview()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Y Offset <span id="valItemImageY">0px</span></div>
+            <input type="range" id="itemImageY" min="-50" max="50" value="0" oninput="syncManualPreview()">
+          </div>
+          <div style="display:flex;gap:6px;padding-top:4px;">
+            <button class="btn btn-gold" style="flex:1;" onclick="addToFlyer()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add to Flyer
+            </button>
+            <button class="btn" onclick="cancelEdit()" id="cancelEditBtn" style="display:none;">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tray-pane" id="tray-pane-items">
+        <div id="flyer-items-list" style="flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px;">
+          <div class="empty-tray">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <h3>No Items Yet</h3>
+            <p>Search the database or use Manual Builder to add products to the flyer</p>
+          </div>
+        </div>
+        <div id="tray-footer">
+          <div style="display:flex;gap:6px;">
+            <button class="tray-add-btn secondary" style="flex:1;" onclick="switchTray('search')">+ Search DB</button>
+            <button class="tray-add-btn" style="flex:1;" onclick="switchTray('manual')">+ Manual</button>
+          </div>
+        </div>
+      </div>
+
+    </div></aside>
+
+</div><div id="notif-container"></div>
+
+<div class="modal-backdrop" id="saveModal">
+  <div class="modal">
+    <div class="modal-title">Save Session</div>
+    <div class="modal-sub">Give this project a name to save it</div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Session Name</div>
+      <input type="text" id="modalSessionName" placeholder="e.g. Ramadan 2025 Offers">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('saveModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="confirmSaveSession()">Save Session</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="dbManagerModal">
+  <div class="modal" style="width: 450px;">
+    <div class="modal-title">Database Manager</div>
+    <div class="modal-sub">View and delete permanently saved products</div>
+    <div id="db-manager-list" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 6px;" class="custom-scroll">
+      </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('dbManagerModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="scripts.js"></script>
+
+</body>
+</html>
